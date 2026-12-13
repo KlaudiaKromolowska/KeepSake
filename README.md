@@ -6,7 +6,28 @@ the home by a family caregiver and coached by Claude.**
 Built for **Built with Claude: Life Sciences** (Anthropic × Gladstone Institutes × Cerebral Valley),
 Builder Track — *"Build Beyond the Bench."*
 
-**▶ Live demo: https://keepsake-nu.vercel.app**
+**▶ Live demo: https://keepsake-nu.vercel.app** — click **Enter demo**; no account needed.
+
+---
+
+## Status and next steps (December 2026)
+
+Keepsake is a **working prototype**. The demo runs on a fictional persona, and no family has used it
+at home yet. The protocol was reviewed by a practitioner before the first session screen was built
+([what she confirmed and what she changed](./docs/expert-feedback-2026-07-08.md)).
+
+Planned for 2027, in this order:
+
+1. **A Polish-language version**, so it can be tested where the practitioner partner works.
+2. **Practitioner testing with Centrum Montessori Senior**, whose team offered to try a test version,
+   together with the items deferred from their review: choosing who the session is with, a goal list
+   per person, quick editing of the question and answer, and voice notes.
+3. **A local mode**: session data stays on the device, and a language model is used only with consent.
+4. **An open session-record format** with synthetic examples, based on
+   [`docs/dataset-spec.md`](./docs/dataset-spec.md), so a family can pass chosen records to their
+   therapist and another centre can read them.
+5. **A first small pilot with families.** It will measure whether families start sessions and come
+   back to them, and how the caregiver experiences their role. It will not measure clinical efficacy.
 
 ---
 
@@ -26,7 +47,7 @@ dyads. That's the **20-year gap**.
 
 Keepsake is one instrument aimed at both problems at once: **the device carries the protocol so the
 caregiver can just be family** — and, by construction, every session it runs becomes a protocol-faithful
-trial log. **Every install is a study site.**
+record that the family owns, shared for research only with their consent.
 
 **Design principle: the device is the therapist; the caregiver is the companion.**
 
