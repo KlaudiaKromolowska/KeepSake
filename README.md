@@ -1,7 +1,7 @@
 # Keepsake
 
 **Spaced Retrieval memory practice for early-stage dementia — the clinician's protocol, carried into
-the home by a family caregiver and coached by Claude.**
+the home by a family caregiver.**
 
 Built for **Built with Claude: Life Sciences** (Anthropic × Gladstone Institutes × Cerebral Valley),
 Builder Track — *"Build Beyond the Bench."*
@@ -42,8 +42,8 @@ recognized, and the evidence has been stable for two decades.
 And yet its biggest questions are *still open* — expanding vs. uniform intervals, errorless vs.
 effortful correction, caregiver vs. clinician delivery — for one mundane reason: **the practice happens
 at home, and the data dies on paper.** A clinician delivers it by hand, with a stopwatch and index
-cards, once or twice a week. No trial has ever had structured, trial-level logs from hundreds of home
-dyads. That's the **20-year gap**.
+cards, once or twice a week. To our knowledge, no trial has had structured, trial-level logs from
+hundreds of home dyads. That's the **20-year gap**.
 
 Keepsake is one instrument aimed at both problems at once: **the device carries the protocol so the
 caregiver can just be family** — and, by construction, every session it runs becomes a protocol-faithful
@@ -53,10 +53,18 @@ record that the family owns, shared for research only with their consent.
 
 ---
 
-## How we used Claude
+## Where AI is used
 
-Nine purpose-fit Claude surfaces do real clinical work — auth-gated, rate-limited, and zod-validated
-before anything is persisted or rendered (model output is never trusted). The highlights:
+**Inside a practice session, a model does one thing.** A deterministic Levenshtein matcher resolves
+the clear answers; `claude-haiku-4-5` is called only on the ambiguous middle band, and it only
+*suggests* a reading. The caregiver decides what is recorded, and an `unclear` outcome never moves the
+ladder. The intervals, the correction and the mastery rule are plain code with no model in the loop.
+
+**Outside the session there are optional helpers**, built for the hackathon to explore what Claude
+could do around the protocol. Every one is auth-gated, rate-limited and zod-validated before anything
+is persisted or rendered, and none of them records an outcome or changes the schedule. Where a model
+recommendation touches protocol settings, a code-side guard overrides it with the engine's own fixed
+mapping. These helpers support the caregiver; they do not diagnose or treat. The highlights:
 
 - **RCT-in-a-box — an agentic research report.** Claude is *not* handed the trial log. It gets a
   free-text research question and a fixed menu of five analysis tools, then a multi-turn tool-use loop
@@ -66,9 +74,6 @@ before anything is persisted or rendered (model output is never trusted). The hi
 - **Caregiver coach** — a boundaried, injection-safe copilot (the entire client transcript is treated
   as untrusted DATA, so no turn can steer it into "always reassure"), with a structural `escalate`
   safety flag.
-- **Real-time grader** (`claude-haiku-4-5`) — a deterministic Levenshtein matcher resolves the easy
-  cases in milliseconds; Haiku is called only on the ambiguous middle band, sub-second and biased to
-  accept. It only *suggests*; it never records an outcome or moves the ladder.
 - **The build itself** — Keepsake's design was shaped by a Claude Code **multi-agent literature review**
   (~10 parallel research agents) that overturned the initial design *twice*. Claude Code didn't just
   write the app; it did the neuroscience review that reshaped it (see the [research trail](./docs/research-trail.md)).
