@@ -3,7 +3,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { requiredEnv } from "@/lib/env";
 import type { Database } from "./database.types";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+// /api/keepalive is guarded by CRON_SECRET in its own handler, not by a user session.
+const PUBLIC_PATHS = ["/login", "/auth", "/api/keepalive"];
 
 /**
  * Refreshes the Supabase auth token on every request and redirects unauthenticated visitors to
